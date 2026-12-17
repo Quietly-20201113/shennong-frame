@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" class="light" data-theme="deep-green">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>公共导出安装态验证</title>
+    <style>
+      html, body { margin: 0; min-width: 0; color: hsl(var(--foreground)); background: hsl(var(--background)); font: 16px/1.5 Arial, sans-serif; }
+      * { box-sizing: border-box; }
+      main { max-width: 70rem; margin: 0 auto; padding: 1rem; }
+      .fixture-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+      .fixture-controls button:not(.ant-btn), .fixture-controls a { min-height: 44px; padding: .5rem 1rem; color: inherit; background: hsl(var(--background)); border: 1px solid hsl(var(--border)); border-radius: .375rem; }
+      .fixture-controls :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+      .fixture-controls a { display: inline-flex; align-items: center; }
+      .fixture-record { padding: 1rem; border: 1px solid hsl(var(--border)); overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

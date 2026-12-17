@@ -4,6 +4,7 @@ import type { MenuRecordRaw } from '@shennong-core/typings';
 import { computed } from 'vue';
 
 import { MenuBadge, MenuItem, SubMenu as SubMenuComp } from './components';
+import { useMenuContext } from './hooks';
 import SubMenu from './sub-menu.vue';
 
 interface Props {
@@ -18,6 +19,15 @@ defineOptions({
 });
 
 const props = withDefaults(defineProps<Props>(), {});
+const rootMenu = useMenuContext();
+
+// Closed popup content is unmounted; its active ancestor must not depend on
+// descendant component registration remaining in the dismissable-layer stack.
+function containsActiveMenu(menu: MenuRecordRaw): boolean {
+  return menu.path === rootMenu.activePath || (menu.children ?? []).some(containsActiveMenu);
+}
+
+const isActive = computed(() => containsActiveMenu(props.menu));
 
 /**
  * 判断是否有子节点，动态渲染 menu-item/sub-menu-item
@@ -51,6 +61,7 @@ const hasChildren = computed(() => {
     :key="`${menu.path}_sub`"
     :active-icon="menu.activeIcon"
     :icon="menu.icon"
+    :is-active="isActive"
     :path="menu.path"
   >
     <template #content>

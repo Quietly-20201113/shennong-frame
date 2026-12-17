@@ -1,6 +1,6 @@
 {
   "name": "@shennong/utils",
-  "version": "5.7.0",
+  "version": "5.8.2-decimal.20261009.1",
   "homepage": "",
   "bugs": "",
   "repository": {
@@ -17,18 +17,25 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
+    },
+    "./decimal": {
+      "types": "./src/decimal/index.ts",
+      "default": "./src/decimal/index.ts"
     }
   },
   "dependencies": {
     "@shennong-core/shared": "workspace:*",
     "@shennong-core/typings": "workspace:*",
-    "vue-router": "catalog:"
+    "vue-router": "catalog:",
+    "decimal.js": "10.4.3"
   },
   "scripts": {
-    "build": "pnpm exec tsdown"
+    "build": "pnpm exec tsdown && pnpm exec tsdown --config tsdown.decimal.config.ts",
+    "verify:decimal": "node scripts/verify-decimal.mjs"
   },
   "files": [
-    "dist"
+    "dist",
+    "DECIMAL.md"
   ],
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
@@ -38,6 +45,10 @@
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.mjs"
+      },
+      "./decimal": {
+        "types": "./dist/decimal/index.d.ts",
+        "default": "./dist/decimal/index.mjs"
       }
     }
   },

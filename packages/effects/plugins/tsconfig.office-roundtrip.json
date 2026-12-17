@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/office/**/*.ts"],
+  "exclude": ["node_modules"]
+}

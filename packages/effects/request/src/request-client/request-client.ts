@@ -156,6 +156,9 @@ class RequestClient {
       });
       return response as T;
     } catch (error: any) {
+      if (config.preserveError === true) {
+        throw error;
+      }
       throw error.response ? error.response.data : error;
     }
   }

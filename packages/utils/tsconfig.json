@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@shennong/tsconfig/library.json",
   "compilerOptions": {
-    "types": ["@shennong-core/typings/vue-router"]
+    "types": ["./src/vue-router"]
   },
   "include": ["src"],
   "exclude": ["node_modules"]

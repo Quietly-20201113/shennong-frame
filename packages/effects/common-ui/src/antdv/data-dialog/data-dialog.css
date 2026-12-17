@@ -1,0 +1,11 @@
+.sn-modal-data-grid:not(.size-full) {
+  width: calc(100vw - 1rem) !important;
+  max-width: 90rem !important;
+}
+
+.sn-modal-data-grid.size-full {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: none !important;
+}

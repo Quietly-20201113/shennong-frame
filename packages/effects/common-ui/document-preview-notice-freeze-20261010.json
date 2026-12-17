@@ -1,0 +1,592 @@
+{
+  "status": "producer-stages-1-through-7-passed-stage-8-pending",
+  "published": false,
+  "installed": false,
+  "controllerSession": 53442,
+  "controllerExitCode": 0,
+  "freeze": {
+    "count": 41,
+    "sha256": "b3c0d1b87d85d01eb3f7e96e1a5b56485bd5aa437562e1459c267e0fecbbcfab",
+    "files": {
+      ".changeset/readable-document-preview-notice.md": "af8557e7a310b1b933311352ee522ec735f67613685e22bce05837d56a71746c",
+      "packages/effects/common-ui/package.json": "0726cecfc4ed9a17c0a9f8421115cb83ad323f920ca63134a2bf5b6e38e250de",
+      "packages/effects/common-ui/scripts/document-preview-artifact-identity.mjs": "bdf2ccd976ee36538398193154a96ba89fd3523c41ccab16d8f9030f269b79f6",
+      "packages/effects/common-ui/scripts/document-preview-artifact.mjs": "f6ca8245bbeadc1adceabbfbbb243a2f9bec6d28fcb31f082a3cad691342fc60",
+      "packages/effects/common-ui/scripts/document-preview-artifact.test.mjs": "f7fd2a6dbb000086c30c6be4fc58699753446056b7138d2e286621f5fee5d352",
+      "packages/effects/common-ui/scripts/document-preview-console.test.mjs": "3119be832238b15b56b7d462491b5e29494acf75423378a3db4de9b353f2be07",
+      "packages/effects/common-ui/scripts/document-preview-consumer/build.mjs": "5f4714b0a945ec5179a46660194975ec9ae45bcd2df65f6dae9d842d755516c3",
+      "packages/effects/common-ui/scripts/document-preview-consumer/checks.mjs": "b293ded62b4ea4646e4dc733a68e98270e08ea1cd7026de756f9e2a6461b8133",
+      "packages/effects/common-ui/scripts/document-preview-consumer/fixtures.mjs": "78aec3d2b9b853df3130ba6b36e08684b58022926332f2e1e7645723bd206431",
+      "packages/effects/common-ui/scripts/document-preview-consumer/fixtures.test.mjs": "cc7155238b366ee61864ea2ae084731fdbc58845bdfab5ca79ca6c791e0425d4",
+      "packages/effects/common-ui/scripts/document-preview-consumer/lifecycle.mjs": "9e0432a8db12c6ef7d0be1406cb5d40aaedb92fd6e8735ccf5a255a971dff4b6",
+      "packages/effects/common-ui/scripts/document-preview-consumer/parent.css": "e70f1932b23e607368ffa1e694b92071d9b058349910c9a99e2f03768b535a82",
+      "packages/effects/common-ui/scripts/document-preview-consumer/probe.mjs": "07a54268edeff8f31a6ef6aaccd2d1ae41d441461370b1eb438341883d807bda",
+      "packages/effects/common-ui/scripts/document-preview-consumer/public-types.mjs": "31e56d7450f326ad4033096bf782c897963020597bce668d5a0dba89fe80275f",
+      "packages/effects/common-ui/scripts/document-preview-consumer/resources.mjs": "1588f6bb6c70c5f7e1f38b719fa86afa8aa3cb0bf071665f068600cd6c7c8b66",
+      "packages/effects/common-ui/scripts/document-preview-consumer/theme.mjs": "6d7eb652cb4c87ec6121be1f6e7eb5533246fa6cd9c1f4482ee2362ceae29bfb",
+      "packages/effects/common-ui/scripts/document-preview-consumer/theme.test.mjs": "784248818eb083eb3b007ef03709e232594711430188004187ca34f27a8f7282",
+      "packages/effects/common-ui/scripts/document-preview-gate-handoff-20261009.md": "4ed1ccc7f35b921ef74c2623f4e9f7093f9e2c11b4bc7fd58c0216ce3fd4ea15",
+      "packages/effects/common-ui/scripts/document-preview-gates.mjs": "071736f28c7a19935dfa1744685e839c890b4f4bad3ee305dfe57af430c8877d",
+      "packages/effects/common-ui/scripts/document-preview-gates.test.mjs": "13e93f3bb2916beacf696c2a66813a3da913ba148a48b88fc2f7e2c15290ae57",
+      "packages/effects/common-ui/scripts/document-preview-joint-browser.mjs": "b0c8de2a9b7dd7578e6128ff5f4958d3c1bd7a7f127c955db0aba2023793b36f",
+      "packages/effects/common-ui/scripts/document-preview-pack.mjs": "5383010e3f1ee42f4563d3a2d5fd1099b5ad5a331c4a0cc7c56a31b6d0dcd142",
+      "packages/effects/common-ui/scripts/document-preview-review.mjs": "8562e90889533a68b6998d3fa7e3ae2d831eb9053adf2a7f12da46dcc1c08e46",
+      "packages/effects/common-ui/scripts/document-preview-review.test.mjs": "c68da1080ebe021d8b06573f58966f35c0c632fce5c6059324c88e3bca34d455",
+      "packages/effects/common-ui/scripts/document-preview-type-baseline.mjs": "55fa8f42b65759f60783e7b40d124243c54f3e585e703d2e392cbeea5e491b65",
+      "packages/effects/common-ui/scripts/verify-document-preview.mjs": "2ec06e25332bd7f4c62df57eef25ec1bdd5d9e9953cb7d085e4731ec16293133",
+      "packages/effects/common-ui/scripts/verify-document-preview.test.mjs": "6acc594a3f7739cfbfc88686f0c9f2f8bd919d15c92fd52d65ce41be9b5c2fba",
+      "packages/effects/common-ui/scripts/verify-exports.mjs": "9c27a112925edcd42e3e503a372d30ab12cbf59e3bb8dad59dd5f6a3b1d6b287",
+      "packages/effects/common-ui/src/document-preview/__tests__/cleanup-failure.test.ts": "d7cfa23011b0bda9a575306030638ff7b7867b9265b63a97cbadd261ada6d23b",
+      "packages/effects/common-ui/src/document-preview/__tests__/document-preview.test.ts": "a00c5678c5b6b4f19aab4507a9baa6973e2fd0db588fd1f3c2e4b9715446ede4",
+      "packages/effects/common-ui/src/document-preview/__tests__/preview-contract.test.ts": "e06d671e7f74cf567c915ab99f4636501296f5d7bc9664f0c96cc6d792f55541",
+      "packages/effects/common-ui/src/document-preview/__tests__/public-types.test.ts": "6ad9f622c138332386459af0a676915bf39203a316e5a76a545108e47eb42303",
+      "packages/effects/common-ui/src/document-preview/__tests__/theme.test.ts": "b2a67cb40d46112b6c1ac880819e54565321d2fb0131f08379d660aafc5eedbb",
+      "packages/effects/common-ui/src/document-preview/document-preview.vue": "e8248d3c9a79f7e7556c937e85651f1d80b7248429d726a3175606e2f40b27b0",
+      "packages/effects/common-ui/src/document-preview/index.ts": "a5e01b593a6524d1955696e00332ece69cf3d20a7afc741f0fc3c5eb3fe02e81",
+      "packages/effects/common-ui/src/document-preview/preview-contract.ts": "1eee2a392a50c9d81fc851026f61380487866c78ca87486cb4889fee945f4700",
+      "packages/effects/common-ui/src/document-preview/style.css": "0519ab0ac9708fd1dbadfda672015b7c0ab7953e88f1b6ca5651cf5c17f065cb",
+      "packages/effects/common-ui/src/document-preview/types.ts": "9d1a7e66c7ccdf6cb04bb44a1523142cd5c613a93fc14678ad22f36819427814",
+      "packages/effects/common-ui/src/document-preview/use-document-preview.ts": "bbf590ecacf44dcf5312044813c2d46b530b2de88acb0fef88ecd9e3b59f4cfd",
+      "packages/effects/common-ui/src/document-preview/workbook-grid.vue": "dda8906a1f2c81964c208f7218fb1bb91488aa8fd5197783c398cd00eee71889",
+      "packages/effects/common-ui/vite.document-preview.config.ts": "c6a8a0b1daa4c65c61c61cb9e07c336d0be9fdfc413f4e6db6614cea9aded0f3"
+    }
+  },
+  "stages": {
+    "status": "partial",
+    "through": 7,
+    "runRoot": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.common-ui-preview-gate-CwemkB",
+    "baselineRoot": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\shennong-erp-admin\\node_modules\\.pnpm\\@shennong+common-ui@5.8.4-q_8aa2a477440efb4cd49359cb14321150\\node_modules\\@shennong\\common-ui",
+    "toolchainRoot": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\shennong-erp-admin",
+    "history": [
+      {
+        "stage": 1,
+        "name": "common-ui full types",
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "stage": 2,
+        "name": "fail-stop and artifact gate negatives",
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "stage": 3,
+        "name": "frozen common-ui preview functions",
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "stage": 4,
+        "name": "independent build and unchanged old artifacts",
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "stage": 5,
+        "name": "actual common-ui pack",
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "stage": 6,
+        "name": "actual tar declarations and frozen baseline SHA",
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "stage": 7,
+        "name": "joint same-tar true-engine browser",
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null
+      }
+    ],
+    "published": false
+  },
+  "commands": [
+    {
+      "name": "common-ui full types",
+      "cwd": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload",
+      "args": [
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\vue-tsc\\bin\\vue-tsc.js",
+        "--noEmit",
+        "-p",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\tsconfig.json"
+      ],
+      "number": 1
+    },
+    {
+      "name": "fail-stop and artifact gate negatives",
+      "cwd": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui",
+      "args": [
+        "--test",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\verify-document-preview.test.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-gates.test.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-artifact.test.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-consumer\\fixtures.test.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-console.test.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-review.test.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-consumer\\theme.test.mjs"
+      ],
+      "number": 2
+    },
+    {
+      "name": "frozen common-ui preview functions",
+      "cwd": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload",
+      "args": [
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\vitest\\vitest.mjs",
+        "run",
+        "packages/effects/common-ui/src/document-preview/__tests__",
+        "--maxWorkers=1",
+        "--no-file-parallelism"
+      ],
+      "number": 3
+    },
+    {
+      "name": "independent build and unchanged old artifacts",
+      "cwd": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui",
+      "args": [
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\vite\\bin\\vite.js",
+        "build",
+        "--config",
+        "vite.document-preview.config.ts"
+      ],
+      "number": 4
+    },
+    {
+      "name": "actual common-ui pack",
+      "cwd": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui",
+      "args": [
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-pack.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.common-ui-preview-gate-CwemkB",
+        "C:/install_scaffolding/nodejs/node_modules/pnpm/bin/pnpm.cjs"
+      ],
+      "number": 5
+    },
+    {
+      "name": "actual tar declarations and frozen baseline SHA",
+      "cwd": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui",
+      "args": [
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-artifact.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.common-ui-preview-gate-CwemkB\\shennong-common-ui-5.8.5-document-preview.20261010.2.tgz",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\shennong-erp-admin\\node_modules\\.pnpm\\@shennong+common-ui@5.8.4-q_8aa2a477440efb4cd49359cb14321150\\node_modules\\@shennong\\common-ui",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\shennong-erp-admin",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.common-ui-preview-gate-CwemkB\\common-ui-artifact.json"
+      ],
+      "number": 6
+    },
+    {
+      "name": "joint same-tar true-engine browser",
+      "cwd": "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui",
+      "args": [
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\packages\\effects\\common-ui\\scripts\\document-preview-joint-browser.mjs",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.common-ui-preview-gate-CwemkB\\common-ui-artifact.json",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.common-ui-preview-gate-CwemkB\\shennong-common-ui-5.8.5-document-preview.20261010.2.tgz",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.preview-gate-DqfMEH\\artifact.json",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\.codex-worktrees\\shennong-frame-image-upload\\node_modules\\.preview-gate-DqfMEH\\shennong-plugins-5.7.4-document-preview.20261009.1.tgz",
+        "C:\\work\\document\\isme\\guanhub\\shennong\\shennong-information-system\\shennong-erp-admin"
+      ],
+      "number": 7
+    }
+  ],
+  "type": {
+    "strictZeroDiagnostics": false,
+    "candidateDiagnostics": 312,
+    "baselineDiagnostics": 312,
+    "newDiagnostics": 0
+  },
+  "files": 140,
+  "differencesFrom1": [
+    "dist/document-preview/style.css",
+    "package.json"
+  ],
+  "previewJs": "a82f43ff399e6ac9a3bbeadbd66f78596fbf339deeb8b959d74e20f635174235",
+  "previewCss": "cd84ad18a92121ebe80a6b09aa29234dc032be764fe286108690c55d65e8bbfe",
+  "cases": [
+    {
+      "name": "root-wide",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "root-medium",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "root-low",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "root-phone",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "root-small-phone",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "root-maximize-restore",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "design-wide",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "design-medium",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "design-low",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "design-phone",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "design-small-phone",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    },
+    {
+      "name": "design-maximize-restore",
+      "status": "passed",
+      "console": 0,
+      "errors": 0,
+      "failedRequests": 0,
+      "external": 0,
+      "themes": [
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "dark",
+          "noticeContrast": 13.402131056145574,
+          "minContrast": 13.402131056145574,
+          "backgroundSource": "sn-document-preview"
+        },
+        {
+          "mode": "light",
+          "noticeContrast": 8.375804839461699,
+          "minContrast": 8.375804839461699,
+          "backgroundSource": "sn-document-preview"
+        }
+      ],
+      "resourcesClosed": true,
+      "lifecycleKeys": []
+    }
+  ]
+}

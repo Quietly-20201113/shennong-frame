@@ -27,7 +27,11 @@ type ExtendOptions<T = any> = {
    */
   responseReturn?: 'body' | 'data' | 'raw';
 };
-type RequestClientConfig<T = any> = AxiosRequestConfig<T> & ExtendOptions<T>;
+type RequestClientConfig<T = any> = AxiosRequestConfig<T> &
+  ExtendOptions<T> & {
+    /** 仅当前请求保留原异常身份，供调用方识别 HTTP 或业务失败。 */
+    preserveError?: boolean;
+  };
 
 type RequestResponse<T = any> = AxiosResponse<T> & {
   config: RequestClientConfig<T>;

@@ -3,7 +3,7 @@ import type { HoverCardContentProps } from '@shennong-core/shadcn-ui';
 
 import type { MenuItemRegistered, MenuProvider, SubMenuProps } from '../types';
 
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 
 import { useNamespace } from '@shennong-core/composables';
 import { ShennongHoverCard } from '@shennong-core/shadcn-ui';
@@ -19,6 +19,7 @@ import CollapseTransition from './collapse-transition.vue';
 import SubMenuContent from './sub-menu-content.vue';
 
 interface Props extends SubMenuProps {
+  isActive?: boolean;
   isSubMenuMore?: boolean;
 }
 
@@ -53,6 +54,14 @@ createSubMenuContext({
 const opened = computed(() => {
   return rootMenu?.openedMenus.includes(props.path);
 });
+watch(opened, (isOpen) => {
+  if (!isOpen) {
+    // Selecting a page unmounts portalled descendants without mouseleave.
+    mouseInChild.value = false;
+    if (timer.value) window.clearTimeout(timer.value);
+    timer.value = null;
+  }
+});
 const isTopLevelMenuSubmenu = computed(
   () => parentMenu.value?.type.name === 'Menu',
 );
@@ -74,6 +83,7 @@ const contentProps = computed((): HoverCardContentProps => {
 });
 
 const active = computed(() => {
+  if (props.isActive !== undefined) return props.isActive;
   let isActive = false;
 
   Object.values(items.value).forEach((item) => {
@@ -96,6 +106,14 @@ function addSubMenu(subMenu: MenuItemRegistered) {
 
 function removeSubMenu(subMenu: MenuItemRegistered) {
   Reflect.deleteProperty(subMenus.value, subMenu.path);
+}
+
+function handlePopupOpenChange(isOpen: boolean) {
+  // HoverCard cannot see portalled descendants; the menu owns that pointer state.
+  if (!isOpen && opened.value && !mouseInChild.value) {
+    if (subMenu) subMenu.mouseInChild.value = false;
+    rootMenu?.closeMenu(props.path, parentPaths.value);
+  }
 }
 
 /**
@@ -185,6 +203,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  if (timer.value) window.clearTimeout(timer.value);
   subMenu?.removeSubMenu?.(item);
   rootMenu?.removeSubMenu?.(item);
 });
@@ -207,14 +226,14 @@ onBeforeUnmount(() => {
           rootMenu.theme,
           nsMenu.e('popup-container'),
           is(rootMenu.theme, true),
-          opened ? '' : 'hidden',
           'overflow-auto',
           'max-h-[calc(var(--reka-hover-card-content-available-height)-20px)]',
           mode === 'horizontal' ? 'is-horizontal' : '',
         ]"
         :content-props="contentProps"
-        :open="true"
+        :open="opened"
         :open-delay="0"
+        @update:open="handlePopupOpenChange"
       >
         <template #trigger>
           <SubMenuContent

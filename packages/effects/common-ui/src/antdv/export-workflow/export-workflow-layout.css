@@ -1,0 +1,102 @@
+.sn-export-workflow-dialog .ant-modal {
+  top: 0;
+  max-width: calc(100vw - 32px);
+  margin: 1rem auto;
+  padding-bottom: 0;
+}
+
+.sn-export-workflow-dialog .ant-modal-content {
+  display: flex;
+  max-height: calc(100dvh - 2rem);
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sn-export-workflow-dialog .ant-modal-header,
+.sn-export-workflow-dialog .ant-modal-footer {
+  flex-shrink: 0;
+}
+
+.sn-export-workflow-dialog .ant-modal-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.sn-export-workflow-dialog--main .ant-modal-body {
+  display: flex;
+  overflow: hidden;
+}
+
+.sn-export-workflow-dialog .ant-modal-title {
+  padding-inline-end: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.sn-export-workflow-dialog .ant-modal-close {
+  top: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.sn-export-workflow-dialog--main .sn-export-workflow__scroll {
+  container: sn-export-fields / inline-size;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.sn-export-workflow-dialog--main .sn-export-workflow__fields,
+.sn-export-workflow-dialog--main .sn-export-workflow__details,
+.sn-export-workflow-dialog--main .sn-export-workflow__summary,
+.sn-export-workflow-dialog--main .sn-export-workflow__feedback {
+  flex: 0 0 auto;
+}
+
+.sn-export-workflow-dialog--main .sn-export-workflow__scroll:focus-visible {
+  outline: 2px solid var(--sn-export-action-focus);
+  outline-offset: -2px;
+}
+
+.sn-export-workflow-dialog--main .sn-export-workflow__fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sn-export-workflow-dialog--main .sn-export-workflow__feedback {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@container sn-export-fields (min-width: 28.75rem) {
+  .sn-export-workflow-dialog--main .sn-export-workflow__fields {
+    grid-template-columns: repeat(var(--sn-export-columns-two), minmax(0, 1fr));
+  }
+}
+
+@container sn-export-fields (min-width: 43.5rem) {
+  .sn-export-workflow-dialog--main .sn-export-workflow__fields {
+    grid-template-columns: repeat(var(--sn-export-columns-three), minmax(0, 1fr));
+  }
+}
+
+@container sn-export-fields (min-width: 58.25rem) {
+  .sn-export-workflow-dialog--main .sn-export-workflow__fields {
+    grid-template-columns: repeat(var(--sn-export-columns-four), minmax(0, 1fr));
+  }
+}
+
+@media (max-height: 30rem) {
+  .sn-export-workflow-dialog--main .sn-export-workflow__summary {
+    padding-block: 0.5rem;
+  }
+
+  .sn-export-workflow-dialog--main .sn-export-workflow__status-title {
+    margin-bottom: 0.25rem;
+  }
+}

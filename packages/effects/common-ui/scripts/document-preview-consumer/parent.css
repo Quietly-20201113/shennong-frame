@@ -1,0 +1,8 @@
+html, body, #app { height: 100%; margin: 0; }
+.preview-gate-dialog:not(.size-full) {
+  inset-inline: 0; margin-inline: auto; top: 32px !important;
+  width: min(1200px, calc(100vw - 32px));
+  height: min(780px, calc(100dvh - 64px)); max-height: calc(100dvh - 64px);
+}
+.preview-gate-dialog.size-full { top: 0 !important; width: 100vw; height: 100dvh; max-height: 100dvh; }
+.preview-gate-body { display: flex; flex: 1; min-height: 0; overflow: hidden; }

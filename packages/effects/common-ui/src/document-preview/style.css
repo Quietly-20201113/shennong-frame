@@ -1,0 +1,65 @@
+.sn-document-preview {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  gap: .5rem;
+  color: var(--sn-document-preview-text, #222);
+  background: var(--sn-document-preview-bg-container, white);
+}
+.sn-document-preview__toolbar,
+.sn-document-preview__pager {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  min-inline-size: 0;
+}
+.sn-document-preview__toolbar > strong { flex: 1 1 auto; overflow-wrap: anywhere; }
+.sn-document-preview__toolbar > button,
+.sn-document-preview__pager > button { flex: 0 0 auto; }
+.sn-document-preview__state {
+  display: flex;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .75rem;
+  overflow: auto;
+}
+.sn-document-preview__viewport {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sn-document-preview__viewport canvas { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.sn-document-preview__document {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  inline-size: 100%;
+  border: 0;
+  background: white;
+}
+.sn-document-preview__workbook { display: flex; flex: 1 1 auto; flex-direction: column; min-block-size: 0; min-inline-size: 0; overflow: hidden; gap: .5rem; }
+.sn-document-preview__sheet { flex: 0 1 16rem; min-inline-size: 6rem; }
+.sn-document-preview__notice { flex: 0 0 auto; margin: 0; font-size: .875rem; color: var(--sn-document-preview-text, #222); }
+.sn-document-preview table { border-collapse: collapse; min-inline-size: 100%; }
+.sn-document-preview th,
+.sn-document-preview td { padding: .375rem .5rem; border: 1px solid var(--sn-document-preview-border, #ddd); color: var(--sn-document-preview-text, #222); background: var(--sn-document-preview-bg-container, white); min-inline-size: 4rem; max-inline-size: 20rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sn-document-preview thead th { position: sticky; inset-block-start: 0; }
+@media (max-width: 767.98px) {
+  .sn-document-preview__toolbar button,
+  .sn-document-preview__pager button { min-block-size: 44px; }
+  .sn-document-preview__sheet { flex: 1 1 100%; }
+}
+@media (max-height: 500px) {
+  .sn-document-preview { gap: .25rem; }
+  .sn-document-preview__notice { font-size: .75rem; }
+}
