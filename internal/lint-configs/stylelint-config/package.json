@@ -1,7 +1,6 @@
 {
   "name": "@shennong/stylelint-config",
   "version": "5.7.0",
-  "private": true,
   "homepage": "",
   "bugs": "",
   "repository": {
@@ -12,7 +11,7 @@
   "license": "MIT",
   "type": "module",
   "files": [
-    "dist"
+    "index.mjs"
   ],
   "main": "./index.mjs",
   "module": "./index.mjs",
@@ -24,18 +23,15 @@
   },
   "dependencies": {
     "@stylistic/stylelint-plugin": "catalog:",
-    "stylelint-config-recess-order": "catalog:",
-    "stylelint-scss": "catalog:"
-  },
-  "devDependencies": {
     "postcss": "catalog:",
     "postcss-html": "catalog:",
     "postcss-scss": "catalog:",
     "stylelint": "catalog:",
+    "stylelint-config-recess-order": "catalog:",
     "stylelint-config-recommended": "catalog:",
     "stylelint-config-recommended-scss": "catalog:",
-    "stylelint-config-recommended-vue": "catalog:",
     "stylelint-config-standard": "catalog:",
-    "stylelint-order": "catalog:"
+    "stylelint-order": "catalog:",
+    "stylelint-scss": "catalog:"
   }
 }

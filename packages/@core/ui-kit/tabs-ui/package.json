@@ -51,6 +51,7 @@
   },
   "devDependencies": {
     "@shennong/vite-config": "workspace:*",
+    "@vue/test-utils": "catalog:",
     "vite": "catalog:"
   }
 }

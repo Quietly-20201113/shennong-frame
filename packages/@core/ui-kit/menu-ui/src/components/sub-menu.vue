@@ -243,6 +243,7 @@ onBeforeUnmount(() => {
             :is-top-level-menu-submenu="isTopLevelMenuSubmenu"
             :level="currentLevel"
             :path="path"
+            @activate="handleClick"
             @click.stop="handleClick"
           >
             <template #title>
@@ -274,6 +275,7 @@ onBeforeUnmount(() => {
         :is-top-level-menu-submenu="isTopLevelMenuSubmenu"
         :level="currentLevel"
         :path="path"
+        @activate="handleClick"
         @click.stop="handleClick"
       >
         <slot name="content"></slot>

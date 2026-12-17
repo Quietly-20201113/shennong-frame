@@ -3,8 +3,9 @@ import type { Linter } from 'eslint';
 import { interopDefault } from '../util';
 
 export async function vue(): Promise<Linter.Config[]> {
-  const [pluginVue, parserVue, parserTs] = await Promise.all([
+  const [pluginVue, pluginTs, parserVue, parserTs] = await Promise.all([
     interopDefault(import('eslint-plugin-vue')),
+    interopDefault(import('@typescript-eslint/eslint-plugin')),
     interopDefault(import('vue-eslint-parser')),
     interopDefault(import('@typescript-eslint/parser')),
   ] as const);
@@ -48,6 +49,7 @@ export async function vue(): Promise<Linter.Config[]> {
         },
       },
       plugins: {
+        '@typescript-eslint': pluginTs as any,
         vue: pluginVue,
       },
       processor: pluginVue.processors?.['.vue'],

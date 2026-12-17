@@ -1,7 +1,6 @@
 {
   "name": "@shennong/oxlint-config",
   "version": "5.7.0",
-  "private": true,
   "homepage": "",
   "bugs": "",
   "repository": {
@@ -28,6 +27,7 @@
   },
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "catalog:",
+    "@shennong/tailwind-config": "workspace:*",
     "eslint-plugin-better-tailwindcss": "catalog:",
     "eslint-plugin-command": "catalog:",
     "oxlint": "catalog:"

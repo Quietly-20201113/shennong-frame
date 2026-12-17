@@ -1,3 +1,6 @@
+import postcssHtml from 'postcss-html';
+import postcssScss from 'postcss-scss';
+
 export default {
   extends: ['stylelint-config-standard', 'stylelint-config-recess-order'],
   ignoreFiles: [
@@ -10,13 +13,20 @@ export default {
   ],
   overrides: [
     {
-      customSyntax: 'postcss-html',
+      customSyntax: postcssHtml,
       files: ['*.(html|vue)', '**/*.(html|vue)'],
       rules: {
+        'declaration-property-value-no-unknown': [
+          true,
+          {
+            ignoreProperties: { '/.*/': '/v-bind\\(.+\\)/' },
+          },
+        ],
+        'function-no-unknown': [true, { ignoreFunctions: ['v-bind'] }],
         'selector-pseudo-class-no-unknown': [
           true,
           {
-            ignorePseudoClasses: ['global', 'deep'],
+            ignorePseudoClasses: ['global', 'deep', 'slotted'],
           },
         ],
         'selector-pseudo-element-no-unknown': [
@@ -28,11 +38,8 @@ export default {
       },
     },
     {
-      customSyntax: 'postcss-scss',
-      extends: [
-        'stylelint-config-recommended-scss',
-        'stylelint-config-recommended-vue/scss',
-      ],
+      customSyntax: postcssScss,
+      extends: ['stylelint-config-recommended-scss'],
       files: ['*.scss', '**/*.scss'],
     },
   ],

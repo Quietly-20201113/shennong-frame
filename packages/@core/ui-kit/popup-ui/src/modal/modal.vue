@@ -103,6 +103,17 @@ const {
 
 const shouldFullscreen = computed(() => fullscreen.value || isMobile.value);
 
+const safeAreaStyle = computed(() =>
+  shouldFullscreen.value
+    ? {
+        paddingBottom: 'var(--sn-safe-area-bottom, 0px)',
+        paddingLeft: 'var(--sn-safe-area-left, 0px)',
+        paddingRight: 'var(--sn-safe-area-right, 0px)',
+        paddingTop: 'var(--sn-safe-area-top, 0px)',
+      }
+    : undefined,
+);
+
 const shouldDraggable = computed(
   () => draggable.value && !shouldFullscreen.value && header.value,
 );
@@ -257,6 +268,7 @@ function handleClosed() {
         )
       "
       :force-mount="getForceMount"
+      :style="safeAreaStyle"
       :modal="modal"
       :open="state?.isOpen"
       :show-close="closable"

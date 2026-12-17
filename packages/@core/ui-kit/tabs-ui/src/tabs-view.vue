@@ -49,19 +49,19 @@ useTabsDrag(props, emit);
 </script>
 
 <template>
-  <div class="flex h-full flex-1 overflow-hidden">
+  <div class="sn-safe-area-padding-inline flex h-full flex-1 overflow-hidden">
     <!-- 左侧滚动按钮 -->
-    <span
+    <button
       v-show="showScrollButton"
-      :class="{
-        'cursor-pointer text-muted-foreground hover:bg-muted': !scrollIsAtLeft,
-        'pointer-events-none opacity-30': scrollIsAtLeft,
-      }"
-      class="border-r px-2"
+      :disabled="scrollIsAtLeft"
+      aria-label="Scroll tabs left"
+      class="min-w-8 cursor-pointer border-r px-2 text-muted-foreground hover:bg-muted disabled:cursor-default disabled:opacity-30"
+      data-tabs-scroll="left"
+      type="button"
       @click="scrollDirection('left')"
     >
-      <ChevronsLeft class="size-4 h-full" />
-    </span>
+      <ChevronsLeft aria-hidden="true" class="size-4 h-full" />
+    </button>
 
     <div
       :class="{
@@ -92,16 +92,16 @@ useTabsDrag(props, emit);
     </div>
 
     <!-- 右侧滚动按钮 -->
-    <span
+    <button
       v-show="showScrollButton"
-      :class="{
-        'cursor-pointer text-muted-foreground hover:bg-muted': !scrollIsAtRight,
-        'pointer-events-none opacity-30': scrollIsAtRight,
-      }"
-      class="cursor-pointer border-l px-2 text-muted-foreground hover:bg-muted"
+      :disabled="scrollIsAtRight"
+      aria-label="Scroll tabs right"
+      class="min-w-8 cursor-pointer border-l px-2 text-muted-foreground hover:bg-muted disabled:cursor-default disabled:opacity-30"
+      data-tabs-scroll="right"
+      type="button"
       @click="scrollDirection('right')"
     >
-      <ChevronsRight class="size-4 h-full" />
-    </span>
+      <ChevronsRight aria-hidden="true" class="size-4 h-full" />
+    </button>
   </div>
 </template>

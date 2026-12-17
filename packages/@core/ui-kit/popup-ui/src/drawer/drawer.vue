@@ -61,6 +61,17 @@ const { isMobile } = useIsMobile();
 
 const state = props.drawerApi?.useStore?.();
 
+const safeAreaStyle = computed(() =>
+  isMobile.value
+    ? {
+        paddingBottom: 'var(--sn-safe-area-bottom, 0px)',
+        paddingLeft: 'var(--sn-safe-area-left, 0px)',
+        paddingRight: 'var(--sn-safe-area-right, 0px)',
+        paddingTop: 'var(--sn-safe-area-top, 0px)',
+      }
+    : undefined,
+);
+
 const {
   appendToMain,
   cancelText,
@@ -193,6 +204,7 @@ const getForceMount = computed(() => {
       "
       :modal="modal"
       :open="state?.isOpen"
+      :style="safeAreaStyle"
       :side="placement"
       :z-index="zIndex"
       :force-mount="getForceMount"

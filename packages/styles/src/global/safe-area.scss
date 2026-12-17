@@ -1,0 +1,37 @@
+:root {
+  --sn-safe-area-top: env(safe-area-inset-top, 0px);
+  --sn-safe-area-right: env(safe-area-inset-right, 0px);
+  --sn-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --sn-safe-area-left: env(safe-area-inset-left, 0px);
+}
+
+.sn-safe-area-padding-top {
+  padding-top: var(--sn-safe-area-top);
+}
+
+.sn-safe-area-padding-right {
+  padding-right: var(--sn-safe-area-right);
+}
+
+.sn-safe-area-padding-bottom {
+  padding-bottom: var(--sn-safe-area-bottom);
+}
+
+.sn-safe-area-padding-left {
+  padding-left: var(--sn-safe-area-left);
+}
+
+.sn-safe-area-padding-inline {
+  padding-right: var(--sn-safe-area-right);
+  padding-left: var(--sn-safe-area-left);
+}
+
+.sn-safe-area-padding-block {
+  padding-top: var(--sn-safe-area-top);
+  padding-bottom: var(--sn-safe-area-bottom);
+}
+
+.sn-safe-area-padding {
+  padding: var(--sn-safe-area-top) var(--sn-safe-area-right)
+    var(--sn-safe-area-bottom) var(--sn-safe-area-left);
+}

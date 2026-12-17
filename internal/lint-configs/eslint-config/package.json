@@ -1,7 +1,6 @@
 {
   "name": "@shennong/eslint-config",
   "version": "5.7.0",
-  "private": true,
   "homepage": "",
   "bugs": "",
   "repository": {
@@ -28,9 +27,9 @@
   },
   "dependencies": {
     "@eslint/js": "catalog:",
+    "@shennong/oxlint-config": "workspace:*",
     "@typescript-eslint/eslint-plugin": "catalog:",
     "@typescript-eslint/parser": "catalog:",
-    "@shennong/oxlint-config": "workspace:*",
     "eslint": "catalog:",
     "eslint-plugin-jsonc": "catalog:",
     "eslint-plugin-n": "catalog:",

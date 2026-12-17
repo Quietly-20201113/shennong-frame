@@ -469,6 +469,10 @@ $namespace: shennong;
   --menu-item-radius: 0px;
   --menu-item-indent: 16px;
 
+  @media (pointer: coarse) {
+    --menu-item-height: 44px;
+  }
+
   &.is-dark {
     --menu-background-color: hsl(var(--menu));
     // --menu-submenu-opened-background-color: hsl(var(--menu-opened-dark));
