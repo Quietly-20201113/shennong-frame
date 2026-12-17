@@ -411,9 +411,6 @@ catalogs:
     stylelint-config-recommended-scss:
       specifier: ^17.0.1
       version: 17.0.1
-    stylelint-config-recommended-vue:
-      specifier: ^1.6.1
-      version: 1.6.1
     stylelint-config-standard:
       specifier: ^40.0.0
       version: 40.0.0
@@ -1179,6 +1176,9 @@ importers:
       '@eslint-community/eslint-plugin-eslint-comments':
         specifier: 'catalog:'
         version: 4.7.1(eslint@10.3.0(jiti@2.7.0))
+      '@shennong/tailwind-config':
+        specifier: workspace:*
+        version: link:../../tailwind-config
       eslint-plugin-better-tailwindcss:
         specifier: 'catalog:'
         version: 4.5.0(eslint@10.3.0(jiti@2.7.0))(oxlint@1.63.0(oxlint-tsgolint@0.20.0))(tailwindcss@4.2.4)(typescript@6.0.3)
@@ -1194,13 +1194,6 @@ importers:
       '@stylistic/stylelint-plugin':
         specifier: 'catalog:'
         version: 5.1.0(stylelint@17.11.0(typescript@6.0.3))
-      stylelint-config-recess-order:
-        specifier: 'catalog:'
-        version: 7.7.0(stylelint-order@8.1.1(stylelint@17.11.0(typescript@6.0.3)))(stylelint@17.11.0(typescript@6.0.3))
-      stylelint-scss:
-        specifier: 'catalog:'
-        version: 7.0.0(stylelint@17.11.0(typescript@6.0.3))
-    devDependencies:
       postcss:
         specifier: 'catalog:'
         version: 8.5.14
@@ -1213,21 +1206,24 @@ importers:
       stylelint:
         specifier: 'catalog:'
         version: 17.11.0(typescript@6.0.3)
+      stylelint-config-recess-order:
+        specifier: 'catalog:'
+        version: 7.7.0(stylelint-order@8.1.1(stylelint@17.11.0(typescript@6.0.3)))(stylelint@17.11.0(typescript@6.0.3))
       stylelint-config-recommended:
         specifier: 'catalog:'
         version: 18.0.0(stylelint@17.11.0(typescript@6.0.3))
       stylelint-config-recommended-scss:
         specifier: 'catalog:'
         version: 17.0.1(postcss@8.5.14)(stylelint@17.11.0(typescript@6.0.3))
-      stylelint-config-recommended-vue:
-        specifier: 'catalog:'
-        version: 1.6.1(postcss-html@1.8.1)(stylelint@17.11.0(typescript@6.0.3))
       stylelint-config-standard:
         specifier: 'catalog:'
         version: 40.0.0(stylelint@17.11.0(typescript@6.0.3))
       stylelint-order:
         specifier: 'catalog:'
         version: 8.1.1(stylelint@17.11.0(typescript@6.0.3))
+      stylelint-scss:
+        specifier: 'catalog:'
+        version: 7.0.0(stylelint@17.11.0(typescript@6.0.3))
 
   internal/node-utils:
     dependencies:
@@ -1548,6 +1544,9 @@ importers:
       '@shennong/vite-config':
         specifier: workspace:*
         version: link:../../../../internal/vite-config
+      '@vue/test-utils':
+        specifier: 'catalog:'
+        version: 2.4.10(@vue/compiler-dom@3.5.34)(@vue/server-renderer@3.5.34(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))
       vite:
         specifier: 'catalog:'
         version: 8.0.10(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.7.0)(less@4.6.4)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.46.2)(yaml@2.8.4)
@@ -1588,6 +1587,9 @@ importers:
       '@types/qs':
         specifier: 'catalog:'
         version: 6.15.1
+      '@vue/test-utils':
+        specifier: 'catalog:'
+        version: 2.4.10(@vue/compiler-dom@3.5.34)(@vue/server-renderer@3.5.34(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))
       vite:
         specifier: 'catalog:'
         version: 8.0.10(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.7.0)(less@4.6.4)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.46.2)(yaml@2.8.4)
@@ -1619,6 +1621,9 @@ importers:
       '@shennong/vite-config':
         specifier: workspace:*
         version: link:../../../../internal/vite-config
+      '@vue/test-utils':
+        specifier: 'catalog:'
+        version: 2.4.10(@vue/compiler-dom@3.5.34)(@vue/server-renderer@3.5.34(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))
       vite:
         specifier: 'catalog:'
         version: 8.0.10(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.7.0)(less@4.6.4)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.46.2)(yaml@2.8.4)
@@ -1693,6 +1698,9 @@ importers:
       '@shennong/vite-config':
         specifier: workspace:*
         version: link:../../../../internal/vite-config
+      '@vue/test-utils':
+        specifier: 'catalog:'
+        version: 2.4.10(@vue/compiler-dom@3.5.34)(@vue/server-renderer@3.5.34(vue@3.5.34(typescript@6.0.3)))(vue@3.5.34(typescript@6.0.3))
       vite:
         specifier: 'catalog:'
         version: 8.0.10(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.7.0)(less@4.6.4)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.46.2)(yaml@2.8.4)
@@ -10355,13 +10363,6 @@ packages:
   style-value-types@5.1.2:
     resolution: {integrity: sha512-Vs9fNreYF9j6W2VvuDTP7kepALi7sk0xtk2Tu8Yxi9UoajJdEVpNpCov0HsLTqXvNGKX+Uv09pkozVITi1jf3Q==}
 
-  stylelint-config-html@1.1.0:
-    resolution: {integrity: sha512-IZv4IVESjKLumUGi+HWeb7skgO6/g4VMuAYrJdlqQFndgbj6WJAXPhaysvBiXefX79upBdQVumgYcdd17gCpjQ==}
-    engines: {node: ^12 || >=14}
-    peerDependencies:
-      postcss-html: ^1.0.0
-      stylelint: '>=14.0.0'
-
   stylelint-config-recess-order@7.7.0:
     resolution: {integrity: sha512-TWRkg+BrwHOki4pi9y1emWgx6pFwZXOYZhNsbEObke/mzYUJVJvDEzJJQXhH7ajslQJGcrExy8ZvJqDiUbhFpA==}
     peerDependencies:
@@ -10377,13 +10378,6 @@ packages:
     peerDependenciesMeta:
       postcss:
         optional: true
-
-  stylelint-config-recommended-vue@1.6.1:
-    resolution: {integrity: sha512-lLW7hTIMBiTfjenGuDq2kyHA6fBWd/+Df7MO4/AWOxiFeXP9clbpKgg27kHfwA3H7UNMGC7aeP3mNlZB5LMmEQ==}
-    engines: {node: ^12 || >=14}
-    peerDependencies:
-      postcss-html: ^1.0.0
-      stylelint: '>=14.0.0'
 
   stylelint-config-recommended@18.0.0:
     resolution: {integrity: sha512-mxgT2XY6YZ3HWWe3Di8umG6aBmWmHTblTgu/f10rqFXnyWxjKWwNdjSWkgkwCtxIKnqjSJzvFmPT5yabVIRxZg==}
@@ -20056,11 +20050,6 @@ snapshots:
       hey-listen: 1.0.8
       tslib: 2.4.0
 
-  stylelint-config-html@1.1.0(postcss-html@1.8.1)(stylelint@17.11.0(typescript@6.0.3)):
-    dependencies:
-      postcss-html: 1.8.1
-      stylelint: 17.11.0(typescript@6.0.3)
-
   stylelint-config-recess-order@7.7.0(stylelint-order@8.1.1(stylelint@17.11.0(typescript@6.0.3)))(stylelint@17.11.0(typescript@6.0.3)):
     dependencies:
       stylelint: 17.11.0(typescript@6.0.3)
@@ -20074,14 +20063,6 @@ snapshots:
       stylelint-scss: 7.0.0(stylelint@17.11.0(typescript@6.0.3))
     optionalDependencies:
       postcss: 8.5.14
-
-  stylelint-config-recommended-vue@1.6.1(postcss-html@1.8.1)(stylelint@17.11.0(typescript@6.0.3)):
-    dependencies:
-      postcss-html: 1.8.1
-      semver: 7.7.4
-      stylelint: 17.11.0(typescript@6.0.3)
-      stylelint-config-html: 1.1.0(postcss-html@1.8.1)(stylelint@17.11.0(typescript@6.0.3))
-      stylelint-config-recommended: 18.0.0(stylelint@17.11.0(typescript@6.0.3))
 
   stylelint-config-recommended@18.0.0(stylelint@17.11.0(typescript@6.0.3)):
     dependencies:

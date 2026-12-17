@@ -16,9 +16,17 @@ function findParentElement(element: HTMLElement) {
 }
 
 export function useTabsDrag(props: TabsProps, emit: EmitType) {
+  const { isMobile } = useIsMobile();
   const sortableInstance = ref<null | Sortable>(null);
+  let initializationVersion = 0;
+  let isMounted = false;
 
-  async function initTabsSortable() {
+  function destroySortable() {
+    sortableInstance.value?.destroy();
+    sortableInstance.value = null;
+  }
+
+  async function createTabsSortable() {
     await nextTick();
 
     const el = document.querySelectorAll(
@@ -27,10 +35,10 @@ export function useTabsDrag(props: TabsProps, emit: EmitType) {
 
     if (!el) {
       console.warn('Element not found for sortable initialization');
-      return;
+      return null;
     }
 
-    const resetElState = async () => {
+    const resetElState = () => {
       el.style.cursor = 'default';
       // el.classList.remove('dragging');
       el.querySelector('.draggable')?.classList.remove('dragging');
@@ -94,31 +102,53 @@ export function useTabsDrag(props: TabsProps, emit: EmitType) {
       },
     });
 
-    sortableInstance.value = await initializeSortable();
+    return initializeSortable();
   }
 
-  async function init() {
-    const { isMobile } = useIsMobile();
+  async function syncTabsSortable() {
+    const currentVersion = ++initializationVersion;
+    destroySortable();
 
-    // 移动端下tab不需要拖拽
-    if (isMobile.value) {
+    if (isMobile.value || !props.draggable) {
       return;
     }
-    await nextTick();
-    initTabsSortable();
+
+    const instance = await createTabsSortable();
+
+    if (
+      currentVersion !== initializationVersion ||
+      isMobile.value ||
+      !props.draggable
+    ) {
+      instance?.destroy();
+      return;
+    }
+
+    sortableInstance.value = instance;
   }
 
-  onMounted(init);
+  onMounted(() => {
+    isMounted = true;
+    void syncTabsSortable();
+  });
 
   watch(
-    () => props.styleType,
+    [
+      () => isMobile.value,
+      () => props.contentClass,
+      () => props.draggable,
+      () => props.styleType,
+    ],
     () => {
-      sortableInstance.value?.destroy();
-      init();
+      if (isMounted) {
+        void syncTabsSortable();
+      }
     },
   );
 
   onUnmounted(() => {
-    sortableInstance.value?.destroy();
+    isMounted = false;
+    initializationVersion++;
+    destroySortable();
   });
 }

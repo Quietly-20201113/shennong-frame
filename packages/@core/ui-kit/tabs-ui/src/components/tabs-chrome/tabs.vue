@@ -92,11 +92,15 @@ function onMouseDown(e: MouseEvent, tab: TabConfig) {
             'affix-tab': tab.affixTab,
           },
         ]"
+        :aria-selected="tab.key === active"
         :data-active-tab="active"
         :data-index="i"
-        class="draggable group tabs-chrome__item translate-all relative -mr-3 flex h-full items-center select-none"
+        class="group tabs-chrome__item translate-all relative -mr-3 flex h-full items-center select-none"
         data-tab-item="true"
+        role="tab"
+        tabindex="0"
         @click="active = tab.key"
+        @keydown.enter.space.prevent="active = tab.key"
         @mousedown="onMouseDown($event, tab)"
       >
         <ShennongContextMenu
@@ -136,19 +140,28 @@ function onMouseDown(e: MouseEvent, tab: TabConfig) {
 
             <!-- extra -->
             <div
-              class="tabs-chrome__extra absolute top-1/2 right-(--gap) z-3 size-4 translate-y-[-50%]"
+              class="tabs-chrome__extra absolute top-1/2 right-(--gap) z-3 size-6 translate-y-[-50%]"
             >
-              <!-- close-icon -->
-              <X
+              <button
                 v-show="!tab.affixTab && tabsView.length > 1 && tab.closable"
-                class="mt-0.5 size-3 cursor-pointer rounded-full stroke-accent-foreground/80 text-accent-foreground/80 transition-all group-[.is-active]:text-accent-foreground hover:bg-accent hover:stroke-accent-foreground"
-                @click.stop="() => emit('close', tab.key)"
-              />
-              <Pin
+                :aria-label="`关闭${tab.title}`"
+                class="flex size-6 items-center justify-center rounded-full text-accent-foreground/80 transition-all group-[.is-active]:text-accent-foreground hover:bg-accent hover:stroke-accent-foreground"
+                data-tab-action="close"
+                type="button"
+                @click.stop="emit('close', tab.key)"
+              >
+                <X aria-hidden="true" class="size-3" />
+              </button>
+              <button
                 v-show="tab.affixTab && tabsView.length > 1 && tab.closable"
-                class="mt-px size-3.5 cursor-pointer rounded-full text-accent-foreground/80 transition-all group-[.is-active]:text-accent-foreground hover:text-accent-foreground"
-                @click.stop="() => emit('unpin', tab)"
-              />
+                :aria-label="`取消固定${tab.title}`"
+                class="flex size-6 items-center justify-center rounded-full text-accent-foreground/80 transition-all group-[.is-active]:text-accent-foreground hover:text-accent-foreground"
+                data-tab-action="unpin"
+                type="button"
+                @click.stop="emit('unpin', tab)"
+              >
+                <Pin aria-hidden="true" class="size-3.5" />
+              </button>
             </div>
 
             <!-- tab-item-main -->

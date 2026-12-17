@@ -36,8 +36,7 @@
       ".": {
         "types": "./dist/src/index.d.ts",
         "default": "./dist/index.mjs"
-      },
-      "./style.css": "./dist/popup-ui.css"
+      }
     }
   },
   "dependencies": {
@@ -51,6 +50,7 @@
   },
   "devDependencies": {
     "@shennong/vite-config": "workspace:*",
+    "@vue/test-utils": "catalog:",
     "vite": "catalog:"
   }
 }

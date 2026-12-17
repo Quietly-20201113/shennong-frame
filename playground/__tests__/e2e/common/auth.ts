@@ -10,6 +10,9 @@ export async function authLogin(page: Page) {
   const passwordInput = await page.locator(`input[name='password']`);
   await expect(passwordInput).toBeVisible();
 
+  await usernameInput.fill('admin');
+  await passwordInput.fill('123456');
+
   const sliderCaptcha = await page.locator(`div[name='captcha']`);
   const sliderCaptchaAction = await page.locator(`div[name='captcha-action']`);
   await expect(sliderCaptcha).toBeVisible();
@@ -43,4 +46,5 @@ export async function authLogin(page: Page) {
   // 到这里已经校验成功，点击进行登录
   await page.waitForTimeout(300);
   await page.getByRole('button', { name: 'login' }).click();
+  await expect(usernameInput).toBeHidden();
 }

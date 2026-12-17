@@ -1,6 +1,6 @@
 import type { OxlintConfig } from 'oxlint';
 
-import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 import eslintPluginBetterTailwindcss from 'eslint-plugin-better-tailwindcss';
 import { getDefaultSelectors } from 'eslint-plugin-better-tailwindcss/defaults';
@@ -15,8 +15,8 @@ const selectors = [
   },
 ];
 
-const entryPoint = fileURLToPath(
-  new URL('../../../../tailwind-config/src/theme.css', import.meta.url),
+const entryPoint = createRequire(import.meta.url).resolve(
+  '@shennong/tailwind-config/theme',
 );
 
 const settings = {
