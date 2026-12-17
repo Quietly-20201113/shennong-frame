@@ -8,33 +8,39 @@ import {
 } from '../generate-routes-frontend';
 
 // Mock 路由数据
-const mockRoutes = [
+const mockRoutes: [RouteRecordRaw, RouteRecordRaw, RouteRecordRaw] = [
   {
+    component: {},
     meta: {
+      title: 'Dashboard',
       authority: ['admin', 'user'],
       hideInMenu: false,
     },
     path: '/dashboard',
     children: [
       {
+        component: {},
         path: '/dashboard/overview',
-        meta: { authority: ['admin'], hideInMenu: false },
+        meta: { authority: ['admin'], hideInMenu: false, title: 'Overview' },
       },
       {
+        component: {},
         path: '/dashboard/stats',
-        meta: { authority: ['user'], hideInMenu: true },
+        meta: { authority: ['user'], hideInMenu: true, title: 'Stats' },
       },
     ],
   },
   {
-    meta: { authority: ['admin'], hideInMenu: false },
+    component: {},
+    meta: { authority: ['admin'], hideInMenu: false, title: 'Settings' },
     path: '/settings',
   },
   {
-    meta: { hideInMenu: false },
+    component: {},
+    meta: { hideInMenu: false, title: 'Profile' },
     path: '/profile',
   },
-] as RouteRecordRaw[];
+];
 
 describe('hasAuthority', () => {
   it('should return true if there is no authority defined', () => {

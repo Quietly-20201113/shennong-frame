@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { UseResizeObserverReturn } from '@vueuse/core';
+import type { MenuRecordRaw } from '@shennong-core/typings';
 
 import type { SetupContext, VNodeArrayChildren } from 'vue';
 
@@ -12,6 +13,7 @@ import type {
 
 import {
   computed,
+  isVNode,
   nextTick,
   reactive,
   ref,
@@ -86,8 +88,15 @@ const getSlot = computed(() => {
   const slotMore =
     sliceIndex.value === -1 ? [] : originalSlot.slice(sliceIndex.value);
 
-  return { showSlotMore: slotMore.length > 0, slotDefault, slotMore };
+  const isMoreActive = slotMore.some((item) => isVNode(item) && (
+    item.props?.path === activePath.value || containsActiveMenu(item.props?.menu)
+  ));
+  return { isMoreActive, showSlotMore: slotMore.length > 0, slotDefault, slotMore };
 });
+
+function containsActiveMenu(menu?: MenuRecordRaw): boolean {
+  return !!menu && (menu.path === activePath.value || (menu.children ?? []).some(containsActiveMenu));
+}
 
 watch(
   () => props.collapse,
@@ -354,7 +363,7 @@ function getActivePaths() {
       <template v-for="(item, index) in getSlot.slotDefault" :key="index">
         <component :is="item" />
       </template>
-      <SubMenu is-sub-menu-more path="sub-menu-more">
+      <SubMenu :is-active="getSlot.isMoreActive" is-sub-menu-more path="sub-menu-more">
         <template #title>
           <Ellipsis class="size-4" />
         </template>

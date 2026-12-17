@@ -1,6 +1,6 @@
 {
   "name": "@shennong/plugins",
-  "version": "5.7.1",
+  "version": "5.7.8-export-stream.20261215.1",
   "homepage": "",
   "bugs": "",
   "repository": {
@@ -14,10 +14,18 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "pnpm vite build"
+    "build": "pnpm vite build && node scripts/build-document-preview.mjs && pnpm build:maps",
+    "verify:office": "node scripts/verify-office.mjs",
+    "verify:xlsx": "node scripts/verify-xlsx.mjs",
+    "verify:document-preview": "node scripts/verify-document-preview.mjs",
+    "build:maps": "tsdown --config tsdown.maps.config.ts && node scripts/build-maps.mjs"
   },
   "files": [
-    "dist"
+    "dist",
+    "OFFICE.md",
+    "XLSX.md",
+    "DOCUMENT-PREVIEW.md",
+    "MAPS.md"
   ],
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
@@ -39,9 +47,25 @@
       "types": "./src/vxe-table/index.ts",
       "default": "./src/vxe-table/index.ts"
     },
+    "./office": {
+      "types": "./src/office/index.ts",
+      "default": "./src/office/index.ts"
+    },
+    "./document-preview/docx": {
+      "types": "./src/document-preview/docx/index.ts",
+      "default": "./src/document-preview/docx/index.ts"
+    },
+    "./document-preview/xlsx": {
+      "types": "./src/document-preview/xlsx/index.ts",
+      "default": "./src/document-preview/xlsx/index.ts"
+    },
     "./motion": {
       "types": "./src/motion/index.ts",
       "default": "./src/motion/index.ts"
+    },
+    "./maps": {
+      "types": "./src/maps/index.ts",
+      "default": "./src/maps/index.ts"
     }
   },
   "publishConfig": {
@@ -62,17 +86,48 @@
         "types": "./dist/src/vxe-table/index.d.ts",
         "default": "./dist/index.mjs"
       },
+      "./office": {
+        "types": "./dist/office/index.d.ts",
+        "default": "./dist/office/index.mjs"
+      },
+      "./document-preview/docx": {
+        "types": "./dist/document-preview/docx/index.d.ts",
+        "default": "./dist/document-preview/docx/index.mjs"
+      },
+      "./document-preview/xlsx": {
+        "types": "./dist/document-preview/xlsx/index.d.ts",
+        "default": "./dist/document-preview/xlsx/index.mjs"
+      },
       "./motion": {
         "types": "./dist/src/motion/index.d.ts",
         "default": "./dist/index.mjs"
-      }
+      },
+      "./maps": {
+        "types": "./dist/maps/index.d.ts",
+        "default": "./dist/maps/index.mjs"
+      },
+      "./maps/frame.html": "./dist/maps/frame.html"
     }
   },
   "devDependencies": {
     "@shennong/vite-config": "workspace:*",
+    "@types/css-tree": "3.2.0",
+    "pdfjs-dist": "6.4.299",
+    "tsdown": "catalog:",
     "vite": "catalog:"
   },
   "dependencies": {
+    "@shennong-core/design": "workspace:*",
+    "@shennong-core/form-ui": "workspace:*",
+    "@shennong-core/popup-ui": "workspace:*",
+    "@shennong-core/shadcn-ui": "workspace:*",
+    "@shennong-core/shared": "workspace:*",
+    "@shennong/hooks": "workspace:*",
+    "@shennong/icons": "workspace:*",
+    "@shennong/locales": "workspace:*",
+    "@shennong/preferences": "workspace:*",
+    "@shennong/types": "workspace:*",
+    "@shennong/utils": "workspace:*",
     "@tiptap/core": "catalog:",
     "@tiptap/extension-document": "catalog:",
     "@tiptap/extension-highlight": "catalog:",
@@ -85,22 +140,18 @@
     "@tiptap/pm": "catalog:",
     "@tiptap/starter-kit": "catalog:",
     "@tiptap/vue-3": "catalog:",
-    "@shennong-core/design": "workspace:*",
-    "@shennong-core/form-ui": "workspace:*",
-    "@shennong-core/popup-ui": "workspace:*",
-    "@shennong-core/shadcn-ui": "workspace:*",
-    "@shennong-core/shared": "workspace:*",
-    "@shennong/hooks": "workspace:*",
-    "@shennong/icons": "workspace:*",
-    "@shennong/locales": "workspace:*",
-    "@shennong/preferences": "workspace:*",
-    "@shennong/types": "workspace:*",
-    "@shennong/utils": "workspace:*",
     "@vueuse/core": "catalog:",
     "@vueuse/motion": "catalog:",
+    "css-tree": "3.2.1",
+    "docx": "9.8.1",
+    "docx-preview": "0.4.0",
+    "dompurify": "3.4.16",
     "echarts": "catalog:",
+    "exceljs": "4.4.0",
+    "fflate": "0.8.2",
     "vue": "catalog:",
     "vxe-pc-ui": "catalog:",
-    "vxe-table": "catalog:"
+    "vxe-table": "catalog:",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

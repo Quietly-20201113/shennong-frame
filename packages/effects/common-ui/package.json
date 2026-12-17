@@ -1,6 +1,6 @@
 {
   "name": "@shennong/common-ui",
-  "version": "5.7.3",
+  "version": "5.8.19-export-progress.20261215.4",
   "homepage": "",
   "bugs": "",
   "repository": {
@@ -14,7 +14,8 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "pnpm vite build"
+    "build": "pnpm vite build && node scripts/verify-exports.mjs && node scripts/verify-readonly-detail.mjs && pnpm vite build --config vite.document-preview.config.ts && pnpm vite build --config vite.form-layout.config.ts && node scripts/verify-form-layout.mjs",
+    "verify:document-preview": "node scripts/verify-document-preview.mjs"
   },
   "files": [
     "dist"
@@ -23,6 +24,7 @@
   "module": "./dist/index.mjs",
   "types": "./dist/src/index.d.ts",
   "exports": {
+    "./form-layout": { "types": "./src/form-layout/index.ts", "default": "./src/form-layout/index.ts" },
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
@@ -34,10 +36,20 @@
     "./es/loading": {
       "types": "./src/components/loading/index.ts",
       "default": "./src/components/loading/index.ts"
+    },
+    "./document-preview": {
+      "types": "./src/document-preview/index.ts",
+      "default": "./src/document-preview/index.ts"
+    },
+    "./antdv": {
+      "types": "./src/antdv/index.ts",
+      "default": "./src/antdv/index.ts"
     }
   },
   "publishConfig": {
     "exports": {
+      "./form-layout": { "types": "./dist/form-layout/index.d.ts", "default": "./dist/form-layout/index.mjs" },
+      "./form-layout/style.css": "./dist/form-layout/style.css",
       ".": {
         "types": "./dist/src/index.d.ts",
         "default": "./dist/index.mjs"
@@ -49,6 +61,14 @@
       "./es/loading": {
         "types": "./dist/src/components/loading/index.d.ts",
         "default": "./dist/index.mjs"
+      },
+      "./document-preview": {
+        "types": "./dist/document-preview/index.d.ts",
+        "default": "./dist/document-preview/index.mjs"
+      },
+      "./antdv": {
+        "types": "./dist/src/antdv/index.d.ts",
+        "default": "./dist/antdv.mjs"
       },
       "./style.css": "./dist/common-ui.css"
     }
@@ -80,6 +100,10 @@
     "@types/json-bigint": "catalog:",
     "@types/qrcode": "catalog:",
     "@vue/test-utils": "catalog:",
+    "ant-design-vue": "catalog:",
     "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "ant-design-vue": ">=4.2.0 <5"
   }
 }

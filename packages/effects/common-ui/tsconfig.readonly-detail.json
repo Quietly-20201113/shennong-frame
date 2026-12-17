@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/antdv/readonly-detail/**/*.ts",
+    "src/antdv/readonly-detail/**/*.vue",
+    "scripts/readonly-detail-browser/consumer.vue"
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@shennong/common-ui/antdv": ["./dist/src/antdv/index.d.ts"]
+    }
+  }
+}

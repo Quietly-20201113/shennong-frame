@@ -1,6 +1,6 @@
 {
   "name": "@shennong-core/menu-ui",
-  "version": "5.7.3",
+  "version": "5.7.4-menu-popup.20261009.3",
   "homepage": "",
   "bugs": "",
   "repository": {
@@ -52,8 +52,9 @@
     "vue": "catalog:"
   },
   "devDependencies": {
-    "@types/qs": "catalog:",
     "@shennong/vite-config": "workspace:*",
+    "@types/qs": "catalog:",
+    "@vue/test-utils": "2.4.10",
     "vite": "catalog:"
   }
 }

@@ -10,25 +10,28 @@ import { generateMenus } from '../generate-menus';
 
 describe('generateMenus', () => {
   // 模拟路由数据
-  const mockRoutes = [
+  const mockRoutes: RouteRecordRaw[] = [
     {
+      component: {},
       meta: { icon: 'home-icon', title: '首页' },
       name: 'home',
       path: '/home',
     },
     {
+      component: {},
       meta: { hideChildrenInMenu: true, icon: 'about-icon', title: '关于' },
       name: 'about',
       path: '/about',
       children: [
         {
+          component: {},
           path: 'team',
           name: 'team',
           meta: { icon: 'team-icon', title: '团队' },
         },
       ],
     },
-  ] as RouteRecordRaw[];
+  ];
 
   // 模拟 Vue 路由器实例
   const mockRouter = {
@@ -74,13 +77,14 @@ describe('generateMenus', () => {
   });
 
   it('includes additional meta properties in menu items', async () => {
-    const mockRoutesWithMeta = [
+    const mockRoutesWithMeta: RouteRecordRaw[] = [
       {
+        component: {},
         meta: { icon: 'user-icon', order: 1, title: 'Profile' },
         name: 'profile',
         path: '/profile',
       },
-    ] as RouteRecordRaw[];
+    ];
 
     const menus = generateMenus(mockRoutesWithMeta, mockRouter as any);
     expect(menus).toEqual([
@@ -101,13 +105,14 @@ describe('generateMenus', () => {
   });
 
   it('handles dynamic route parameters correctly', async () => {
-    const mockRoutesWithParams = [
+    const mockRoutesWithParams: RouteRecordRaw[] = [
       {
+        component: {},
         meta: { icon: 'details-icon', title: 'User Details' },
         name: 'userDetails',
         path: '/users/:userId',
       },
-    ] as RouteRecordRaw[];
+    ];
 
     const menus = generateMenus(mockRoutesWithParams, mockRouter as any);
     expect(menus).toEqual([
@@ -128,18 +133,19 @@ describe('generateMenus', () => {
   });
 
   it('processes routes with redirects correctly', async () => {
-    const mockRoutesWithRedirect = [
+    const mockRoutesWithRedirect: RouteRecordRaw[] = [
       {
         name: 'redirectedRoute',
         path: '/old-path',
         redirect: '/new-path',
       },
       {
+        component: {},
         meta: { icon: 'path-icon', title: 'New Path' },
         name: 'newPath',
         path: '/new-path',
       },
-    ] as RouteRecordRaw[];
+    ];
 
     const menus = generateMenus(mockRoutesWithRedirect, mockRouter as any);
     expect(menus).toEqual([
